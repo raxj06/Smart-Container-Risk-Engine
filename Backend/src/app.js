@@ -215,8 +215,9 @@ app.get(
 
 // ── Content Security Policy ───────────────────────────────────────────────────
 // Allows Cloudinary (profile photos), Google Fonts, blob/data URIs (avatars),
-// and calls to the Python ML service on port 8000.
+// and calls to the Python ML service.
 app.use((_req, res, next) => {
+  const mlApiUrl = process.env.ML_API_URL || "http://localhost:8000";
   res.setHeader(
     "Content-Security-Policy",
     [
@@ -225,7 +226,7 @@ app.use((_req, res, next) => {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://res.cloudinary.com",
-      "connect-src 'self' http://localhost:5000 http://localhost:8000 https://api.cloudinary.com",
+      `connect-src 'self' ${mlApiUrl} https://api.cloudinary.com`,
     ].join("; ")
   );
   next();

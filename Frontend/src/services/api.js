@@ -27,11 +27,12 @@
 
 import axios from "axios";
 
-// ── TODO: Set this to your backend URL ───────────────────────────────────────
-// Development : "http://localhost:5000/api"
-// Production  : "https://your-deployed-backend.com/api"
-// const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
-const BASE_URL = "http://localhost:7000/api";
+// ── API Base URL — driven by environment variable ─────────────────────────────
+// Set VITE_API_URL in your .env file:
+//   Development : VITE_API_URL=http://localhost:5000/api
+//   Production  : VITE_API_URL=https://your-deployed-backend.com/api
+// In Docker: set via docker-compose environment section
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // ── Axios instance ────────────────────────────────────────────────────────────
 const api = axios.create({
